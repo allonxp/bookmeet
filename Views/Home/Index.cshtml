@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "會議室登記系統";
+    var list = ViewBag.List as List<MeetingBooking.Models.Booking>;
+}
+<h1>會議室預約一覽</h1>
+@if(TempData["Msg"] != null)
+{
+    <div style="color:green">@TempData["Msg"]</div>
+}
+<a asp-action="Book"><button>新增預約</button></a>
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>會議室</th>
+        <th>使用者</th>
+        <th>部門</th>
+        <th>開始</th>
+        <th>結束</th>
+        <th>用途</th>
+        <th>操作</th>
+    </tr>
+    @foreach(var b in list!)
+    {
+        <tr>
+            <td>@b.RoomName</td>
+            <td>@b.UserName</td>
+            <td>@b.Department</td>
+            <td>@b.StartTime</td>
+            <td>@b.EndTime</td>
+            <td>@b.Purpose</td>
+            <td>
+                <form asp-action="Delete" method="post" style="display:inline">
+                    <input type="hidden" name="id" value="@b.Id"/>
+                    <button onclick="return confirm('確認刪除？')">刪除</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>
