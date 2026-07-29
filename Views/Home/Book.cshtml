@@ -1,0 +1,37 @@
+@model MeetingBooking.Models.Booking
+@{
+    ViewData["Title"] = "新增會議室預約";
+}
+<h2>登記會議室</h2>
+<form asp-action="Book" method="post">
+    <div>
+        <label>會議室名稱</label>
+        <select asp-for="RoomName">
+            <option>會議室A</option>
+            <option>會議室B</option>
+            <option>會議室C</option>
+        </select>
+    </div>
+    <div>
+        <label>使用者姓名</label>
+        <input asp-for="UserName" required />
+    </div>
+    <div>
+        <label>所屬部門</label>
+        <input asp-for="Department" required />
+    </div>
+    <div>
+        <label>開始時間</label>
+        <input asp-for="StartTime" type="datetime-local" required />
+    </div>
+    <div>
+        <label>結束時間</label>
+        <input asp-for="EndTime" type="datetime-local" required />
+    </div>
+    <div>
+        <label>會議用途</label>
+        <textarea asp-for="Purpose"></textarea>
+    </div>
+    <button type="submit">提交預約</button>
+</form>
+<a asp-action="Index">返回列表</a>
