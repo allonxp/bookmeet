@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 namespace MeetingBooking.Models;
 
 public class Booking
@@ -9,6 +11,7 @@ public class Booking
     public DateTime StartTime { get; set; }
     public DateTime EndTime { get; set; }
     public string Purpose { get; set; } = string.Empty;
+    public List<string> Participants { get; set; }
 }
 
 // 資料儲存介面
